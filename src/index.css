@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #050505;
+  --color-surface-container: #0a0a0a;
+  --color-primary-container: #3b82f6;
+  --color-on-surface-variant: #94a3b8;
+  --color-border-elegant: #1e293b;
+}
+
+@layer base {
+  body {
+    @apply bg-[#050505] text-[#e5e7eb] selection:bg-blue-500/20 selection:text-blue-400;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+.glass-panel {
+  @apply bg-[#080808] border border-[#1e293b];
+}
+
+/* On conserve l'effet de scan mais on l'adoucit pour le thème Elegant */
+@keyframes scan {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+
+.scanner-line {
+  @apply fixed inset-0 pointer-events-none z-[100] opacity-[0.015] overflow-hidden;
+}
+
+.scanner-line::after {
+  content: '';
+  @apply absolute w-full h-1 bg-blue-500 animate-[scan_12s_linear_infinite];
+}
